@@ -1,0 +1,2076 @@
+{
+  "meta": {
+    "source": "Annexe à l'arrêté interministériel fixant les montants des amendes forfaitaires en matière de circulation routière",
+    "decret": "Décret n°2023-0509/PT-RM",
+    "arrete_reference": "[NUMÉRO ET DATE DE L'ARRÊTÉ À COMPLÉTER]",
+    "devise": "XOF",
+    "transcrit_le": "2026-12-21",
+    "statut": "Transcription manuelle de photos, à relire ligne par ligne avant publication"
+  },
+  "categories_vehicule": {
+    "CYC": "Cycle (vélo)",
+    "CYM": "Cyclomoteur",
+    "V": "Vélomoteur",
+    "M": "Motocyclette",
+    "T": "Tricycle",
+    "Q": "Quadricycle",
+    "VL": "Véhicule léger",
+    "VPL": "Véhicule poids lourd",
+    "ANIMAUX": "Conducteur d'animaux"
+  },
+  "vehicules_app": [
+    {
+      "id": "velo",
+      "label": "Vélo",
+      "categories": [
+        "CYC"
+      ],
+      "illustration": "vehicule-velo.svg"
+    },
+    {
+      "id": "cyclomoteur",
+      "label": "Cyclomoteur",
+      "categories": [
+        "CYM"
+      ],
+      "illustration": "vehicule-cyclomoteur.svg"
+    },
+    {
+      "id": "moto",
+      "label": "Moto",
+      "categories": [
+        "M"
+      ],
+      "illustration": "vehicule-moto.svg"
+    },
+    {
+      "id": "tricycle",
+      "label": "Tricycle",
+      "categories": [
+        "T"
+      ],
+      "illustration": "vehicule-tricycle.svg"
+    },
+    {
+      "id": "voiture",
+      "label": "Voiture",
+      "categories": [
+        "VL"
+      ],
+      "illustration": "vehicule-voiture.svg"
+    },
+    {
+      "id": "taxi",
+      "label": "Taxi",
+      "categories": [
+        "VL"
+      ],
+      "illustration": "vehicule-taxi.svg"
+    },
+    {
+      "id": "sotrama",
+      "label": "Sotrama / minibus",
+      "categories": [
+        "VL"
+      ],
+      "a_verifier": "VL ou VPL selon le PTAC",
+      "illustration": "vehicule-sotrama.svg"
+    },
+    {
+      "id": "camion",
+      "label": "Camion / benne",
+      "categories": [
+        "VPL"
+      ],
+      "illustration": "vehicule-benne.svg"
+    }
+  ],
+  "themes": {
+    "papiers": "Papiers",
+    "securite": "Sécurité",
+    "circulation": "Circulation",
+    "vitesse": "Vitesse",
+    "depassement": "Dépassement",
+    "stationnement": "Stationnement",
+    "passagers": "Passagers",
+    "equipement": "État du véhicule",
+    "conduite": "Conduite",
+    "controle": "Contrôle"
+  },
+  "frequentes": [
+    "casque",
+    "telephone",
+    "feu-rouge",
+    "exces-vitesse",
+    "sens-interdit",
+    "priorite",
+    "ceinture",
+    "plaque-immatriculation"
+  ],
+  "infractions": [
+    {
+      "id": "equipement-pneus",
+      "libelle": "Pneumatiques en mauvais état",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 127",
+          "categories": [
+            "CYC"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 127",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 63",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-pneus.svg"
+    },
+    {
+      "id": "equipement-freinage",
+      "libelle": "Dispositif de freinage défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYC"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 67",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-freinage.svg"
+    },
+    {
+      "id": "equipement-eclairage",
+      "libelle": "Système d'éclairage / projecteur défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYC"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 68",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-eclairage.svg"
+    },
+    {
+      "id": "equipement-feu-arriere",
+      "libelle": "Feu rouge arrière défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 68",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-feu-arriere.svg"
+    },
+    {
+      "id": "equipement-catadioptre",
+      "libelle": "Dispositif réfléchissant rouge arrière absent",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYC"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 68",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-catadioptre.svg"
+    },
+    {
+      "id": "equipement-clignotants",
+      "libelle": "Signal de freinage ou clignotants défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 67",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-clignotants.svg"
+    },
+    {
+      "id": "equipement-avertisseur",
+      "libelle": "Avertisseur sonore absent ou défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYC"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 69",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-avertisseur.svg"
+    },
+    {
+      "id": "equipement-echappement",
+      "libelle": "Échappement non silencieux ou inefficace",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 34",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "illustration": "infraction-equipement-echappement.svg"
+    },
+    {
+      "id": "plaque-proprietaire",
+      "libelle": "Plaque métallique avec nom et adresse du propriétaire absente",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYC",
+            "CYM"
+          ],
+          "montant": 500
+        }
+      ],
+      "illustration": "infraction-plaque-proprietaire.svg"
+    },
+    {
+      "id": "plaque-immatriculation",
+      "libelle": "Absence de plaque d'immatriculation",
+      "theme": "papiers",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 77",
+          "categories": [
+            "CYM"
+          ],
+          "montant": 500
+        },
+        {
+          "classe": 1,
+          "article": "art. 70",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        },
+        {
+          "classe": 3,
+          "article": "art. 129",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 129",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "a_verifier": "Cyclomoteurs : uniquement ceux de plus de 2 roues carrossés (art. 77).",
+      "illustration": "infraction-plaque-immatriculation.svg"
+    },
+    {
+      "id": "poste-conduite-encombre",
+      "libelle": "Encombrement du poste de conduite",
+      "theme": "conduite",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 6",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q",
+            "VL",
+            "VPL"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
+      "illustration": "infraction-poste-conduite-encombre.svg"
+    },
+    {
+      "id": "ligne-continue",
+      "libelle": "Chevauchement d'une ligne continue",
+      "theme": "conduite",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 6",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q",
+            "VL",
+            "VPL"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
+      "illustration": "infraction-ligne-continue.svg"
+    },
+    {
+      "id": "rupture-cortege",
+      "libelle": "Rupture d'une colonne ou d'un cortège en marche",
+      "theme": "conduite",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 6",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q",
+            "VL",
+            "VPL"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
+      "illustration": "infraction-rupture-cortege.svg"
+    },
+    {
+      "id": "arret-transport-urbain",
+      "libelle": "Arrêt ou stationnement d'un transport urbain de passagers à un point non autorisé",
+      "theme": "stationnement",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 17",
+          "categories": [
+            "VL",
+            "VPL"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
+      "illustration": "infraction-arret-transport-urbain.svg"
+    },
+    {
+      "id": "klaxon-abusif",
+      "libelle": "Usage interdit ou abusif de l'avertisseur sonore",
+      "theme": "conduite",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 121",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q",
+            "VL",
+            "VPL"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
+      "illustration": "infraction-klaxon-abusif.svg"
+    },
+    {
+      "id": "transport-amazone",
+      "libelle": "Transport en amazone (deux personnes et plus)",
+      "theme": "passagers",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 120",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II). Sens exact de « en amazone » à confirmer.",
+      "illustration": "infraction-transport-amazone.svg"
+    },
+    {
+      "id": "transport-califourchon",
+      "libelle": "Passager à califourchon devant ou derrière le conducteur sans dispositif spécial",
+      "theme": "passagers",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 28",
+          "categories": [
+            "CYM",
+            "V",
+            "M"
+          ],
+          "montant": 1000
+        }
+      ],
+      "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
+      "illustration": "infraction-transport-califourchon.svg"
+    },
+    {
+      "id": "conduite-animaux",
+      "libelle": "Conduite des animaux",
+      "theme": "conduite",
+      "sanctions": [
+        {
+          "classe": 1,
+          "article": "art. 121",
+          "categories": [
+            "ANIMAUX"
+          ],
+          "montant": 1000
+        },
+        {
+          "classe": 2,
+          "article": "art. 121",
+          "categories": [
+            "VL",
+            "VPL"
+          ],
+          "montant": 5000
+        }
+      ],
+      "a_verifier": "Ligne présente en 1re classe (1 000) et en 2e classe (VL/VPL 5 000).",
+      "illustration": "infraction-conduite-animaux.svg"
+    },
+    {
+      "id": "vehicule-pneus-vl",
+      "libelle": "Pneumatique en mauvais état",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 31",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 31",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-pneus-vl.svg"
+    },
+    {
+      "id": "vehicule-fumees",
+      "libelle": "Émission excessive de fumées ou de gaz toxique, corrosif ou odorant",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 34",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 34",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-fumees.svg"
+    },
+    {
+      "id": "vehicule-bruit",
+      "libelle": "Émission de bruits gênants pour les usagers et les riverains",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 34",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 34",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-bruit.svg"
+    },
+    {
+      "id": "vehicule-direction",
+      "libelle": "Organe de direction en mauvais état",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 34",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 34",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-direction.svg"
+    },
+    {
+      "id": "vehicule-essuie-glace",
+      "libelle": "Essuie-glace absent ou défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 35",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 35",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-essuie-glace.svg"
+    },
+    {
+      "id": "vehicule-retroviseurs",
+      "libelle": "Rétroviseurs, antivol, anti-encastrement ou indicateur de vitesse absent ou défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 35",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 35",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-retroviseurs.svg"
+    },
+    {
+      "id": "vehicule-feux-vl",
+      "libelle": "Feux, catadioptres, clignotants, éclairage de plaque ou avertisseur absent ou défectueux",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 38",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 38",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-feux-vl.svg"
+    },
+    {
+      "id": "vehicule-feux-couleurs",
+      "libelle": "Feux de même fonction et même direction de couleurs différentes",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 38",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 38",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-feux-couleurs.svg"
+    },
+    {
+      "id": "vehicule-plaque-constructeur",
+      "libelle": "Plaque du constructeur absente (remorque ou PTAC > 7 500 kg)",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 40",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 40",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-plaque-constructeur.svg"
+    },
+    {
+      "id": "vehicule-indications-poids",
+      "libelle": "Indications de poids et de dimensions absentes (transport de marchandises)",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 40",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 40",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-indications-poids.svg"
+    },
+    {
+      "id": "vehicule-anti-projections",
+      "libelle": "Dispositifs anti-projections absents (marchandises > 3,5 t)",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 42",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 42",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-anti-projections.svg"
+    },
+    {
+      "id": "vehicule-vehicule-transforme",
+      "libelle": "Véhicule transformé non soumis à une réception",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 43",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 43",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vehicule-vehicule-transforme.svg"
+    },
+    {
+      "id": "sens-interdit",
+      "libelle": "Non-respect du sens imposé à la circulation",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-sens-interdit.svg"
+    },
+    {
+      "id": "depassement-droite",
+      "libelle": "Dépassement à droite interdit",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-depassement-droite.svg"
+    },
+    {
+      "id": "serrer-droite",
+      "libelle": "Refus de serrer à droite lors d'un dépassement",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "a_verifier": "Ligne présente deux fois dans l'annexe, même montant.",
+      "illustration": "infraction-serrer-droite.svg"
+    },
+    {
+      "id": "depassement-visibilite",
+      "libelle": "Dépassement par la gauche sans visibilité suffisante (virage, sommet de côte…)",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-depassement-visibilite.svg"
+    },
+    {
+      "id": "depassement-voie-ferree",
+      "libelle": "Dépassement à une traversée de voie ferrée non gardée",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 15",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 15",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-depassement-voie-ferree.svg"
+    },
+    {
+      "id": "depassement-intersection",
+      "libelle": "Dépassement à une intersection sans priorité",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-depassement-intersection.svg"
+    },
+    {
+      "id": "casque",
+      "libelle": "Conduite sans casque",
+      "theme": "securite",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 28",
+          "categories": [
+            "CYM",
+            "V",
+            "M"
+          ],
+          "montant": 5000
+        }
+      ],
+      "illustration": "infraction-casque.svg"
+    },
+    {
+      "id": "ceinture",
+      "libelle": "Conduite sans ceinture de sécurité",
+      "theme": "securite",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 121",
+          "categories": [
+            "VL",
+            "VPL"
+          ],
+          "montant": 5000
+        }
+      ],
+      "a_verifier": "Catégories non précisées ; appliqué aux véhicules équipés de ceintures.",
+      "illustration": "infraction-ceinture.svg"
+    },
+    {
+      "id": "siege-enfant",
+      "libelle": "Enfant non retenu par un système homologué",
+      "theme": "securite",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 121",
+          "categories": [
+            "VL",
+            "VPL"
+          ],
+          "montant": 5000
+        }
+      ],
+      "a_verifier": "Catégories non précisées.",
+      "illustration": "infraction-siege-enfant.svg"
+    },
+    {
+      "id": "enfant-avant",
+      "libelle": "Enfant de moins de 10 ans à l'avant",
+      "theme": "securite",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 121",
+          "categories": [
+            "VL",
+            "VPL"
+          ],
+          "montant": 5000
+        }
+      ],
+      "a_verifier": "Catégories non précisées. Sauf impossibilité de faire autrement.",
+      "illustration": "infraction-enfant-avant.svg"
+    },
+    {
+      "id": "rabattement-premature",
+      "libelle": "Retour à droite prématuré après un dépassement",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-rabattement-premature.svg"
+    },
+    {
+      "id": "acceleration-depasse",
+      "libelle": "Accélérer quand on est sur le point d'être dépassé",
+      "theme": "depassement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-acceleration-depasse.svg"
+    },
+    {
+      "id": "croisement-montagne",
+      "libelle": "Refus de céder le passage au véhicule montant (route à forte pente)",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 10",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-croisement-montagne.svg"
+    },
+    {
+      "id": "vitesse-non-reduite",
+      "libelle": "Vitesse non réduite quand elle doit l'être",
+      "theme": "vitesse",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 9",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 9",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 9",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-vitesse-non-reduite.svg"
+    },
+    {
+      "id": "priorite",
+      "libelle": "Non-respect des règles de priorité",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 14",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 14",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 14",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-priorite.svg"
+    },
+    {
+      "id": "changement-direction",
+      "libelle": "Changement de direction dangereux",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 7",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 7",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 7",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-changement-direction.svg"
+    },
+    {
+      "id": "arret-visibilite",
+      "libelle": "Arrêt ou stationnement sur la chaussée sans visibilité (intersection, virage, nuit)",
+      "theme": "stationnement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 17",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 17",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-arret-visibilite.svg"
+    },
+    {
+      "id": "feux-route",
+      "libelle": "Feux de route face aux autres conducteurs",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 21",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 21",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 21",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-feux-route.svg"
+    },
+    {
+      "id": "restriction-itineraire",
+      "libelle": "Non-respect des restrictions de circulation sur certains itinéraires",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-restriction-itineraire.svg"
+    },
+    {
+      "id": "terre-plein",
+      "libelle": "Circulation ou arrêt sur la bande centrale séparative",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 22",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 22",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 22",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-terre-plein.svg"
+    },
+    {
+      "id": "restriction-course",
+      "libelle": "Non-respect des restrictions lors des courses sportives",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 27",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 27",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 27",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-restriction-course.svg"
+    },
+    {
+      "id": "maintien-sur-place",
+      "libelle": "Ne pas laisser le véhicule sur place après une infraction",
+      "theme": "controle",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 110",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 110",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-maintien-sur-place.svg"
+    },
+    {
+      "id": "injonctions-agents",
+      "libelle": "Refus d'observer les injonctions des agents (parasites radio, objets dangereux, dégradations de la route)",
+      "theme": "controle",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 117",
+          "categories": [
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 117",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 117",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-injonctions-agents.svg"
+    },
+    {
+      "id": "objet-sur-voie",
+      "libelle": "Trouble à la circulation par un objet placé sur la voie",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 124",
+          "categories": [
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 124",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 124",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-objet-sur-voie.svg"
+    },
+    {
+      "id": "refus-obtemperer",
+      "libelle": "Refus d'obtempérer à une sommation d'un agent",
+      "theme": "controle",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 119",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 119",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 119",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-refus-obtemperer.svg"
+    },
+    {
+      "id": "refus-verifications",
+      "libelle": "Refus de se soumettre aux vérifications légales",
+      "theme": "controle",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 119",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 2,
+          "article": "art. 119",
+          "categories": [
+            "VL"
+          ],
+          "montant": 6000
+        },
+        {
+          "classe": 2,
+          "article": "art. 119",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 6500
+        }
+      ],
+      "illustration": "infraction-refus-verifications.svg"
+    },
+    {
+      "id": "pieces-perimees",
+      "libelle": "Autorisations ou pièces administratives périmées ou annulées",
+      "theme": "papiers",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 129",
+          "categories": [
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 129",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 129",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-pieces-perimees.svg"
+    },
+    {
+      "id": "permis-non-proroge",
+      "libelle": "Permis ou autorisation non prorogé ou conditions de validité non respectées",
+      "theme": "papiers",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 129",
+          "categories": [
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 129",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 129",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-permis-non-proroge.svg"
+    },
+    {
+      "id": "course-sans-autorisation",
+      "libelle": "Organisation d'une course sans autorisation",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 113",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 113",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 113",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-course-sans-autorisation.svg"
+    },
+    {
+      "id": "pieces-10-jours",
+      "libelle": "Pièces (art. 45) non justifiées dans les 10 jours après un contrôle",
+      "theme": "papiers",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 128",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 128",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 128",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-pieces-10-jours.svg"
+    },
+    {
+      "id": "telephone",
+      "libelle": "Usage du téléphone en conduisant",
+      "theme": "securite",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 120",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 120",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-telephone.svg"
+    },
+    {
+      "id": "feu-rouge",
+      "libelle": "Non-respect des feux, signaux lumineux ou marquages",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 3",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 3",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 3",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-feu-rouge.svg"
+    },
+    {
+      "id": "indicateur-vitesse",
+      "libelle": "Défaut d'indicateur de vitesse",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 126",
+          "categories": [
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 126",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 126",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-indicateur-vitesse.svg"
+    },
+    {
+      "id": "exces-vitesse",
+      "libelle": "Excès de vitesse",
+      "theme": "vitesse",
+      "sanctions": [
+        {
+          "classe": 2,
+          "article": "art. 8",
+          "categories": [
+            "V",
+            "M",
+            "T",
+            "Q"
+          ],
+          "montant": 5000
+        },
+        {
+          "classe": 3,
+          "article": "art. 8",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 8",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-exces-vitesse.svg"
+    },
+    {
+      "id": "barrieres-pluie",
+      "libelle": "Non-respect des barrières de pluie ou du passage des ponts",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 122",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 122",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-barrieres-pluie.svg"
+    },
+    {
+      "id": "vente-sans-carte-grise",
+      "libelle": "Mise en vente d'un véhicule ou d'une pièce sans carte grise",
+      "theme": "papiers",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 118",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 118",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-vente-sans-carte-grise.svg"
+    },
+    {
+      "id": "carte-grise-revendu",
+      "libelle": "Carte grise remise sans la mention « revendu le… à… » signée",
+      "theme": "papiers",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 44",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 44",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-carte-grise-revendu.svg"
+    },
+    {
+      "id": "bac",
+      "libelle": "Non-respect des règles de passage des bacs",
+      "theme": "circulation",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 123",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 123",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-bac.svg"
+    },
+    {
+      "id": "freins-vl",
+      "libelle": "Freins absents ou défectueux (hors motos)",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 126",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 126",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-freins-vl.svg"
+    },
+    {
+      "id": "surcharge-transport-public",
+      "libelle": "Surcharge d'un véhicule de transport public de personnes",
+      "theme": "passagers",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 126",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 126",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-surcharge-transport-public.svg"
+    },
+    {
+      "id": "vitres-teintees",
+      "libelle": "Film sur les vitres qui les obscurcit",
+      "theme": "equipement",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 120",
+          "categories": [
+            "VL"
+          ],
+          "montant": 15000
+        },
+        {
+          "classe": 3,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-vitres-teintees.svg"
+    },
+    {
+      "id": "temps-conduite",
+      "libelle": "Non-respect du temps de conduite et de repos",
+      "theme": "conduite",
+      "sanctions": [
+        {
+          "classe": 3,
+          "article": "art. 120",
+          "categories": [
+            "VPL"
+          ],
+          "montant": 18000
+        }
+      ],
+      "illustration": "infraction-temps-conduite.svg"
+    }
+  ]
+}
