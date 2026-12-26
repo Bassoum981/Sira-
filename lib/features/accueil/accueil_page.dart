@@ -21,24 +21,24 @@ class AccueilPage extends ConsumerWidget {
       child: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
             sliver: SliverList.list(
               children: [
                 const _EnTete(),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
                 SiraSearchField(
-                  hint: 'Rechercher : casque, feu rouge, plaque…',
+                  hint: 'Casque, feu rouge, plaque…',
                   readOnly: true,
                   onTap: () {
                     ref.read(rechercheFocusProvider.notifier).demander();
                     context.go(Routes.recherche);
                   },
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 18),
                 Semantics(
                   header: true,
                   child: const Text(
-                    'Quel est votre véhicule ?',
+                    'Choisissez votre véhicule',
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
@@ -51,7 +51,7 @@ class AccueilPage extends ConsumerWidget {
                   "Le montant de l'amende dépend de la catégorie.",
                   style: TextStyle(fontSize: 15, color: SiraColors.gris),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
               ],
             ),
           ),
@@ -63,7 +63,7 @@ class AccueilPage extends ConsumerWidget {
                 crossAxisCount: 2,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-                childAspectRatio: 171 / 129,
+                mainAxisExtent: 124,
               ),
               itemBuilder: (context, i) {
                 final v = bareme.vehicules[i];
@@ -87,15 +87,20 @@ class _EnTete extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Row(
     children: [
-      SiraLogo(size: 34),
-      SizedBox(width: 10),
+      SiraSymbole(width: 66),
+      SizedBox(width: 12),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               'Sira',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.6,
+                height: 1.15,
+              ),
             ),
             Text(
               'Amendes routières du Mali',
@@ -124,51 +129,37 @@ class _CarteVehicule extends StatelessWidget {
     button: true,
     label: '${vehicule.labelCourt}, $nombre infractions',
     excludeSemantics: true,
-    child: Material(
-      color: SiraColors.illustrationFond,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(SiraRadius.carte),
-        side: const BorderSide(color: SiraColors.bordure),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Les SVG véhicules sont en 4:3, comme la carte : le titre se pose
-            // dans la zone de ciel prévue en haut de l'illustration.
-            Positioned.fill(
-              child: Illustration(vehicule.illustration, radius: 0),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      vehicule.labelCourt,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+    child: SiraCard(
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+      child: Column(
+        children: [
+          // L'image prend la place restante : si l'utilisateur agrandit les
+          // textes, elle rétrécit au lieu de déborder.
+          Expanded(child: Illustration(vehicule.illustration)),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  vehicule.labelCourt,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
                   ),
-                  Text(
-                    '$nombre cas',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: SiraColors.gris,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
+              const SizedBox(width: 6),
+              Text(
+                '$nombre cas',
+                style: const TextStyle(fontSize: 13, color: SiraColors.gris),
+              ),
+            ],
+          ),
+        ],
       ),
     ),
   );

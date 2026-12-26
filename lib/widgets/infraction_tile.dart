@@ -36,8 +36,8 @@ class InfractionTile extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: 84,
-              height: 63,
+              width: 76,
+              height: 60,
               child: Illustration(infraction.illustration),
             ),
             const SizedBox(width: 12),
@@ -49,7 +49,7 @@ class InfractionTile extends StatelessWidget {
                     infraction.libelle,
                     style: const TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                       height: 1.25,
                     ),
                   ),
@@ -65,34 +65,47 @@ class InfractionTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Padding(
-              padding: const EdgeInsets.only(right: 4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (aPartirDe)
-                    const Text(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (aPartirDe)
+                  const Padding(
+                    padding: EdgeInsets.only(right: 10, bottom: 2),
+                    child: Text(
                       'dès',
-                      style: TextStyle(fontSize: 11, color: SiraColors.gris),
-                    ),
-                  Text(
-                    montant,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      fontFeatures: [FontFeature.tabularFigures()],
+                      style: TextStyle(fontSize: 12, color: SiraColors.gris),
                     ),
                   ),
-                  const Text(
-                    'FCFA',
-                    style: TextStyle(fontSize: 11, color: SiraColors.gris),
-                  ),
-                ],
-              ),
+                _PastilleMontant('$montant\u00A0F'),
+              ],
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Montant en vert dans une pastille.
+class _PastilleMontant extends StatelessWidget {
+  const _PastilleMontant(this.texte);
+  final String texte;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+    decoration: const ShapeDecoration(
+      color: SiraColors.actionClair,
+      shape: StadiumBorder(),
+    ),
+    child: Text(
+      texte,
+      style: const TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        color: SiraColors.action,
+        fontFeatures: [FontFeature.tabularFigures()],
+      ),
+    ),
+  );
 }

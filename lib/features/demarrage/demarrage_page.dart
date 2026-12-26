@@ -38,8 +38,11 @@ class _DemarragePageState extends State<DemarragePage> {
     super.dispose();
   }
 
-  /// Taille du logo de l'écran de lancement natif (512 px en 4x, cf. pubspec).
-  static const _tailleLogo = 128.0;
+  /// Taille du logo de l'écran de lancement natif (720 px en 4x, cf. pubspec).
+  static const _tailleLogo = 180.0;
+
+  /// En dessous, les véhicules toucheraient le texte : on ne les affiche pas.
+  static const _hauteurMinVehicules = 680.0;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -53,7 +56,8 @@ class _DemarragePageState extends State<DemarragePage> {
           Positioned(
             left: 24,
             right: 24,
-            top: box.maxHeight / 2 + _tailleLogo / 2 + 24,
+            // Le symbole laisse environ 40 px vides sous lui dans son carré.
+            top: box.maxHeight / 2 + _tailleLogo / 2 - 18,
             child: TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
               duration: const Duration(milliseconds: 350),
@@ -63,20 +67,37 @@ class _DemarragePageState extends State<DemarragePage> {
                   Text(
                     'Sira',
                     style: TextStyle(
-                      fontSize: 36,
+                      fontSize: 46,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
+                      letterSpacing: -1.4,
+                      height: 1.1,
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
                     'Amendes routières du Mali',
-                    style: TextStyle(fontSize: 16, color: SiraColors.gris),
+                    style: TextStyle(fontSize: 17, color: SiraColors.gris),
                   ),
                 ],
               ),
             ),
           ),
+          if (box.maxHeight >= _hauteurMinVehicules)
+            const Positioned(
+              left: 24,
+              right: 24,
+              bottom: 104,
+              height: 72,
+              child: Row(
+                children: [
+                  Expanded(child: Illustration('vehicule-moto.webp')),
+                  SizedBox(width: 10),
+                  Expanded(child: Illustration('vehicule-sotrama.webp')),
+                  SizedBox(width: 10),
+                  Expanded(child: Illustration('vehicule-tricycle.webp')),
+                ],
+              ),
+            ),
           const Positioned(
             left: 24,
             right: 24,
@@ -85,9 +106,13 @@ class _DemarragePageState extends State<DemarragePage> {
               top: false,
               minimum: EdgeInsets.only(bottom: 24),
               child: Text(
-                'Montants issus du barème officiel · sans internet',
+                'Barème officiel · fonctionne sans internet',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: SiraColors.gris),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: SiraColors.action,
+                ),
               ),
             ),
           ),

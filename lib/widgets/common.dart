@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 
+/// Logo carré sur fond blanc arrondi (démarrage, mode Contrôle).
 class SiraLogo extends StatelessWidget {
   const SiraLogo({super.key, this.size = 48});
   final double size;
@@ -16,38 +17,144 @@ class SiraLogo extends StatelessWidget {
   );
 }
 
-/// Illustration SVG d'un véhicule ou d'une infraction (assets/illustrations).
+/// Symbole seul, sans fond : la route en S, l'arc tricolore et la loupe.
+class SiraSymbole extends StatelessWidget {
+  const SiraSymbole({super.key, this.width = 66});
+  final double width;
+
+  /// Proportions du fichier SVG (720 × 507).
+  static const _ratio = 720 / 507;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    'assets/brand/symbole-sira.svg',
+    width: width,
+    height: width / _ratio,
+    semanticsLabel: 'Logo Sira',
+  );
+}
+
+/// Rendu d'un véhicule ou d'une infraction (assets/rendus, WebP transparent 4:3).
+///
+/// L'image est toujours affichée en entier : c'est le parent qui fixe la taille
+/// et, si besoin, la couleur de fond (voir [CadreIllustration]).
 class Illustration extends StatelessWidget {
-  const Illustration(
-    this.fichier, {
-    super.key,
-    this.fit = BoxFit.cover,
-    this.radius = SiraRadius.vignette,
-    this.semanticsLabel,
-  });
+  const Illustration(this.fichier, {super.key, this.semanticsLabel});
 
   final String fichier;
-  final BoxFit fit;
-  final double radius;
+
+  /// Sans libellé, l'image est décorative et ignorée par les lecteurs d'écran.
   final String? semanticsLabel;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
-    child: ColoredBox(
-      color: SiraColors.illustrationFond,
-      child: SvgPicture.asset(
-        'assets/illustrations/$fichier',
-        fit: fit,
-        semanticsLabel: semanticsLabel,
-        excludeFromSemantics: semanticsLabel == null,
-        placeholderBuilder: (_) => const SizedBox.expand(),
+  Widget build(BuildContext context) => Image.asset(
+    'assets/rendus/$fichier',
+    fit: BoxFit.contain,
+    // Les rendus sont affichés bien plus petits que leur taille réelle.
+    filterQuality: FilterQuality.medium,
+    semanticLabel: semanticsLabel,
+    excludeFromSemantics: semanticsLabel == null,
+    // Une image manquante ne doit jamais masquer le montant.
+    errorBuilder: (_, _, _) => const SizedBox.expand(),
+  );
+}
+
+/// Cadre gris clair qui met en valeur un ou plusieurs rendus.
+class CadreIllustration extends StatelessWidget {
+  const CadreIllustration({super.key, required this.child, this.height = 156});
+
+  final Widget child;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: height,
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: SiraColors.fond,
+      borderRadius: BorderRadius.circular(SiraRadius.bouton),
+    ),
+    child: child,
+  );
+}
+
+/// Icône verte dans un carré arrondi vert clair.
+class IconeTuile extends StatelessWidget {
+  const IconeTuile(this.icone, {super.key});
+  final IconData icone;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 42,
+    height: 42,
+    decoration: BoxDecoration(
+      color: SiraColors.actionClair,
+      borderRadius: BorderRadius.circular(SiraRadius.vignette),
+    ),
+    child: Icon(icone, color: SiraColors.action, size: 22),
+  );
+}
+
+/// Rappel de la règle de paiement : espèces interdites, voie numérique seule.
+///
+/// Source : communiqué du ministère de la Sécurité et de la Protection civile
+/// du 17 décembre 2026 (Orange Money, Moov Money ou TrésorPay).
+class PaiementBox extends StatelessWidget {
+  const PaiementBox({super.key});
+
+  static const titre = 'Paiement en espèces interdit';
+  static const moyens = 'Payez par TrésorPay, Orange Money ou Moov Money.';
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: SiraColors.interditFond,
+        borderRadius: BorderRadius.circular(SiraRadius.carte),
+        border: Border.all(color: SiraColors.interditBordure),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: SiraColors.surface,
+              borderRadius: BorderRadius.circular(SiraRadius.vignette),
+            ),
+            child: const Icon(
+              Icons.money_off,
+              color: SiraColors.interditTexte,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  titre,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: SiraColors.interditTexte,
+                  ),
+                ),
+                SizedBox(height: 2),
+                Text(moyens, style: TextStyle(fontSize: 14, height: 1.35)),
+              ],
+            ),
+          ),
+        ],
       ),
     ),
   );
 }
 
-/// Carte blanche à bordure fine, éventuellement cliquable.
+/// Carte blanche à bordure fine et ombre légère, éventuellement cliquable.
 class SiraCard extends StatelessWidget {
   const SiraCard({
     super.key,
@@ -70,6 +177,8 @@ class SiraCard extends StatelessWidget {
     );
     return Material(
       color: SiraColors.surface,
+      elevation: 1,
+      shadowColor: SiraColors.ombre,
       shape: shape,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -216,22 +325,40 @@ class SiraChip extends StatelessWidget {
   );
 }
 
-/// Ligne « libellé ……… montant » séparée par un filet.
+/// Ligne « libellé ……… montant » séparée par un filet, avec un rendu facultatif.
 class LigneMontant extends StatelessWidget {
-  const LigneMontant({super.key, required this.libelle, required this.montant});
+  const LigneMontant({
+    super.key,
+    required this.libelle,
+    required this.montant,
+    this.illustration,
+    this.filet = true,
+  });
+
   final String libelle;
   final String montant;
 
+  /// Fichier du rendu affiché à gauche du libellé.
+  final String? illustration;
+
+  /// Filet de séparation au-dessus de la ligne.
+  final bool filet;
+
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      border: Border(top: BorderSide(color: SiraColors.bordure)),
+    decoration: BoxDecoration(
+      border: filet
+          ? const Border(top: BorderSide(color: SiraColors.bordure))
+          : null,
     ),
     child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: illustration == null ? 10 : 5),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (illustration != null) ...[
+            SizedBox(width: 56, height: 36, child: Illustration(illustration!)),
+            const SizedBox(width: 12),
+          ],
           Expanded(child: Text(libelle, style: const TextStyle(fontSize: 14))),
           const SizedBox(width: 12),
           Text(

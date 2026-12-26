@@ -73,86 +73,68 @@ class _FichePageState extends ConsumerState<FichePage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
         children: [
-          AspectRatio(
-            aspectRatio: 4 / 3,
-            child: DecoratedBox(
-              position: DecorationPosition.foreground,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(SiraRadius.carte),
-                border: Border.all(color: SiraColors.bordure),
-              ),
-              child: Illustration(
-                infraction.illustration,
-                radius: SiraRadius.carte,
-                semanticsLabel: infraction.libelle,
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            infraction.libelle,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.4,
-              height: 1.2,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-              decoration: BoxDecoration(
-                color: SiraColors.actionClair,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                'Contravention de ${reference.classeLabel} · Art. ${reference.numeroArticle}',
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: SiraColors.action,
+          // Carte principale : rendu, libellé, classe et montant.
+          SiraCard(
+            radius: SiraRadius.grandeCarte,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CadreIllustration(
+                  child: Illustration(
+                    infraction.illustration,
+                    semanticsLabel: infraction.libelle,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 16),
+                Text(
+                  infraction.libelle,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.6,
+                    height: 1.15,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Contravention de ${reference.classeLabel} · Art. ${reference.numeroArticle}',
+                  style: const TextStyle(fontSize: 14, color: SiraColors.gris),
+                ),
+                if (vehicule != null && sanction != null) ...[
+                  const SizedBox(height: 14),
+                  _BandeauMontant(vehicule: vehicule, sanction: sanction),
+                ],
+              ],
             ),
           ),
-          const SizedBox(height: 16),
-          if (vehicule != null && sanction != null)
-            _CarteMontant(
-              bareme: bareme,
-              infraction: infraction,
-              vehicule: vehicule,
-              sanction: sanction,
-            )
-          else
+          const SizedBox(height: 12),
+          if (vehicule == null)
             _ChoixVehicule(
               bareme: bareme,
               infraction: infraction,
               onChoisi: (v) => setState(() => _vehiculeId = v.id),
-            ),
-          const SizedBox(height: 16),
-          const Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.receipt_long_outlined,
-                size: 18,
-                color: SiraColors.gris,
-              ),
-              SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  "Si vous payez sur place, demandez un reçu à l'agent.",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: SiraColors.gris,
-                    height: 1.4,
+            )
+          else if (AutresMontants.existe(infraction, vehicule))
+            SiraCard(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Autres véhicules',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
-                ),
+                  const SizedBox(height: 4),
+                  AutresMontants(
+                    bareme: bareme,
+                    infraction: infraction,
+                    vehicule: vehicule,
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          const SizedBox(height: 12),
+          const PaiementBox(),
           if (infraction.aVerifier != null || vehicule?.aVerifier != null) ...[
             const SizedBox(height: 16),
             AvertissementBox(
@@ -184,6 +166,7 @@ class _FichePageState extends ConsumerState<FichePage> {
     final texte =
         '${infraction.libelle} (${vehicule.labelCourt}) : ${formatMontant(sanction.montant)}.\n'
         'Art. ${sanction.numeroArticle}, contravention de ${sanction.classeLabel}.\n'
+        '${PaiementBox.titre}. ${PaiementBox.moyens}\n'
         'Barème des amendes forfaitaires, Mali · via Sira';
     final box = context.findRenderObject() as RenderBox?;
     try {
@@ -205,65 +188,73 @@ class _FichePageState extends ConsumerState<FichePage> {
   }
 }
 
-class _CarteMontant extends StatelessWidget {
-  const _CarteMontant({
-    required this.bareme,
-    required this.infraction,
-    required this.vehicule,
-    required this.sanction,
-  });
+/// Bandeau vert : le montant applicable au véhicule choisi.
+class _BandeauMontant extends StatelessWidget {
+  const _BandeauMontant({required this.vehicule, required this.sanction});
 
-  final Bareme bareme;
-  final Infraction infraction;
   final Vehicule vehicule;
   final Sanction sanction;
 
   @override
-  Widget build(BuildContext context) => SiraCard(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Amende forfaitaire · ${vehicule.labelCourt}',
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: SiraColors.gris,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Semantics(
-          label: montantEnLettres(sanction.montant),
-          excludeSemantics: true,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                formatNombre(sanction.montant),
-                style: const TextStyle(
-                  fontSize: 44,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -1,
-                  fontFeatures: [FontFeature.tabularFigures()],
-                ),
+  Widget build(BuildContext context) => Semantics(
+    // Lu en toutes lettres : « Amende, Moto : Cinq mille francs CFA ».
+    label:
+        'Amende, ${vehicule.labelCourt} : ${montantEnLettres(sanction.montant)}',
+    excludeSemantics: true,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: SiraColors.actionClair,
+        borderRadius: BorderRadius.circular(SiraRadius.bouton),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Amende · ${vehicule.labelCourt}',
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: SiraColors.action,
               ),
-              const SizedBox(width: 8),
-              const Text(
-                'FCFA',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-              ),
-            ],
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        AutresMontants(
-          bareme: bareme,
-          infraction: infraction,
-          vehicule: vehicule,
-        ),
-      ],
+          const SizedBox(width: 12),
+          // Réduit le montant au lieu de déborder avec de très gros textes.
+          Flexible(
+            flex: 2,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    formatNombre(sanction.montant),
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -1,
+                      color: SiraColors.action,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  const Text(
+                    'FCFA',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: SiraColors.action,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

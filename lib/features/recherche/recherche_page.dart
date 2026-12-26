@@ -68,9 +68,9 @@ class _RecherchePageState extends ConsumerState<RecherchePage> {
             child: const Text(
               'Rechercher',
               style: TextStyle(
-                fontSize: 26,
+                fontSize: 28,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -0.4,
+                letterSpacing: -0.8,
               ),
             ),
           ),
@@ -165,9 +165,11 @@ class _CarteResultat extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AspectRatio(
-            aspectRatio: 4 / 3,
-            child: Illustration(infraction.illustration, radius: 0),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            child: CadreIllustration(
+              child: Illustration(infraction.illustration),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),

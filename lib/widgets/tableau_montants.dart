@@ -51,16 +51,36 @@ class AutresMontants extends StatelessWidget {
   final Infraction infraction;
   final Vehicule vehicule;
 
+  /// Vrai si l'infraction concerne d'autres catégories que celle du véhicule.
+  static bool existe(Infraction infraction, Vehicule vehicule) => infraction
+      .sanctions
+      .expand((s) => s.categories)
+      .any((c) => !vehicule.categories.contains(c));
+
+  /// Rendu du premier véhicule de l'app qui appartient à cette catégorie.
+  /// Certaines catégories (vélomoteur, quadricycle) n'en ont pas.
+  String? _illustration(String categorie) => bareme.vehicules
+      .where((v) => v.categories.contains(categorie))
+      .firstOrNull
+      ?.illustration;
+
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
+  Widget build(BuildContext context) {
+    final lignes = [
       for (final s in infraction.sanctions)
         for (final c in s.categories)
-          if (!vehicule.categories.contains(c))
-            LigneMontant(
-              libelle: bareme.categorieLabel(c),
-              montant: formatMontant(s.montant),
-            ),
-    ],
-  );
+          if (!vehicule.categories.contains(c)) (c, s.montant),
+    ];
+    return Column(
+      children: [
+        for (final (i, (categorie, montant)) in lignes.indexed)
+          LigneMontant(
+            libelle: bareme.categorieLabel(categorie),
+            montant: formatMontant(montant),
+            illustration: _illustration(categorie),
+            filet: i > 0,
+          ),
+      ],
+    );
+  }
 }

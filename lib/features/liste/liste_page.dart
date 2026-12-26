@@ -49,7 +49,7 @@ class _ListePageState extends ConsumerState<ListePage> {
           children: [
             _EnTete(vehicule: vehicule, nombre: toutes.length),
             Padding(
-              padding: const EdgeInsets.fromLTRB(18, 4, 18, 12),
+              padding: const EdgeInsets.fromLTRB(18, 2, 18, 12),
               child: SiraSearchField(
                 hint: 'Rechercher dans ${vehicule.labelCourt}',
                 controller: _controller,
@@ -108,11 +108,11 @@ class _EnTete extends StatelessWidget {
               context.canPop() ? context.pop() : context.go(Routes.accueil),
         ),
         SizedBox(
-          width: 62,
-          height: 46,
+          width: 92,
+          height: 60,
           child: Illustration(vehicule.illustration),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

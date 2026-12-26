@@ -61,7 +61,8 @@ flutter:
 
   assets:
     - assets/data/
-    - assets/illustrations/
+    # Rendus v2 (WebP). assets/illustrations/ (SVG v1) n'est plus embarqué.
+    - assets/rendus/
     - assets/brand/
 
   fonts:
@@ -81,7 +82,7 @@ flutter:
 # est incompatible avec flutter_svg à cause de cli_util).
 
 # Écran de lancement natif : `dart run flutter_native_splash:create`
-# L'image est en densité 4x : 512 px → 128 pt, même taille que DemarragePage.
+# L'image est en densité 4x : 720 px → 180 pt, même taille que DemarragePage.
 flutter_native_splash:
   color: "#FFFFFF"
   image: assets/brand/splash-logo.png

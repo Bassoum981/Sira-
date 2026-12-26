@@ -20,12 +20,20 @@
   },
   "vehicules_app": [
     {
-      "id": "velo",
-      "label": "Vélo",
+      "id": "moto",
+      "label": "Moto",
       "categories": [
-        "CYC"
+        "M"
       ],
-      "illustration": "vehicule-velo.svg"
+      "illustration": "vehicule-moto.webp"
+    },
+    {
+      "id": "tricycle",
+      "label": "Katakatani / tricycle",
+      "categories": [
+        "T"
+      ],
+      "illustration": "vehicule-tricycle.webp"
     },
     {
       "id": "cyclomoteur",
@@ -33,23 +41,15 @@
       "categories": [
         "CYM"
       ],
-      "illustration": "vehicule-cyclomoteur.svg"
+      "illustration": "vehicule-cyclomoteur.webp"
     },
     {
-      "id": "moto",
-      "label": "Moto",
+      "id": "velo",
+      "label": "Vélo",
       "categories": [
-        "M"
+        "CYC"
       ],
-      "illustration": "vehicule-moto.svg"
-    },
-    {
-      "id": "tricycle",
-      "label": "Tricycle",
-      "categories": [
-        "T"
-      ],
-      "illustration": "vehicule-tricycle.svg"
+      "illustration": "vehicule-velo.webp"
     },
     {
       "id": "voiture",
@@ -57,7 +57,7 @@
       "categories": [
         "VL"
       ],
-      "illustration": "vehicule-voiture.svg"
+      "illustration": "vehicule-voiture.webp"
     },
     {
       "id": "taxi",
@@ -65,7 +65,7 @@
       "categories": [
         "VL"
       ],
-      "illustration": "vehicule-taxi.svg"
+      "illustration": "vehicule-taxi.webp"
     },
     {
       "id": "sotrama",
@@ -74,7 +74,7 @@
         "VL"
       ],
       "a_verifier": "VL ou VPL selon le PTAC",
-      "illustration": "vehicule-sotrama.svg"
+      "illustration": "vehicule-sotrama.webp"
     },
     {
       "id": "camion",
@@ -82,7 +82,7 @@
       "categories": [
         "VPL"
       ],
-      "illustration": "vehicule-benne.svg"
+      "illustration": "vehicule-benne.webp"
     }
   ],
   "themes": {
@@ -141,7 +141,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-pneus.svg"
+      "illustration": "infraction-equipement-pneus.webp"
     },
     {
       "id": "equipement-freinage",
@@ -176,7 +176,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-freinage.svg"
+      "illustration": "infraction-equipement-freinage.webp"
     },
     {
       "id": "equipement-eclairage",
@@ -211,7 +211,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-eclairage.svg"
+      "illustration": "infraction-equipement-eclairage.webp"
     },
     {
       "id": "equipement-feu-arriere",
@@ -238,7 +238,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-feu-arriere.svg"
+      "illustration": "infraction-equipement-feu-arriere.webp"
     },
     {
       "id": "equipement-catadioptre",
@@ -273,7 +273,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-catadioptre.svg"
+      "illustration": "infraction-equipement-catadioptre.webp"
     },
     {
       "id": "equipement-clignotants",
@@ -300,7 +300,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-clignotants.svg"
+      "illustration": "infraction-equipement-clignotants.webp"
     },
     {
       "id": "equipement-avertisseur",
@@ -335,7 +335,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-avertisseur.svg"
+      "illustration": "infraction-equipement-avertisseur.webp"
     },
     {
       "id": "equipement-echappement",
@@ -362,7 +362,7 @@
           "montant": 1000
         }
       ],
-      "illustration": "infraction-equipement-echappement.svg"
+      "illustration": "infraction-equipement-echappement.webp"
     },
     {
       "id": "plaque-proprietaire",
@@ -379,7 +379,7 @@
           "montant": 500
         }
       ],
-      "illustration": "infraction-plaque-proprietaire.svg"
+      "illustration": "infraction-plaque-proprietaire.webp"
     },
     {
       "id": "plaque-immatriculation",
@@ -423,7 +423,7 @@
         }
       ],
       "a_verifier": "Cyclomoteurs : uniquement ceux de plus de 2 roues carrossés (art. 77).",
-      "illustration": "infraction-plaque-immatriculation.svg"
+      "illustration": "infraction-plaque-immatriculation.webp"
     },
     {
       "id": "poste-conduite-encombre",
@@ -445,7 +445,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
-      "illustration": "infraction-poste-conduite-encombre.svg"
+      "illustration": "infraction-poste-conduite-encombre.webp"
     },
     {
       "id": "ligne-continue",
@@ -467,7 +467,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
-      "illustration": "infraction-ligne-continue.svg"
+      "illustration": "infraction-ligne-continue.webp"
     },
     {
       "id": "rupture-cortege",
@@ -489,7 +489,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
-      "illustration": "infraction-rupture-cortege.svg"
+      "illustration": "infraction-rupture-cortege.webp"
     },
     {
       "id": "arret-transport-urbain",
@@ -507,7 +507,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
-      "illustration": "infraction-arret-transport-urbain.svg"
+      "illustration": "infraction-arret-transport-urbain.webp"
     },
     {
       "id": "klaxon-abusif",
@@ -529,7 +529,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
-      "illustration": "infraction-klaxon-abusif.svg"
+      "illustration": "infraction-klaxon-abusif.webp"
     },
     {
       "id": "transport-amazone",
@@ -549,7 +549,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II). Sens exact de « en amazone » à confirmer.",
-      "illustration": "infraction-transport-amazone.svg"
+      "illustration": "infraction-transport-amazone.webp"
     },
     {
       "id": "transport-califourchon",
@@ -568,7 +568,7 @@
         }
       ],
       "a_verifier": "Catégories de véhicules non précisées dans l'annexe pour cette ligne (1re classe, section II).",
-      "illustration": "infraction-transport-califourchon.svg"
+      "illustration": "infraction-transport-califourchon.webp"
     },
     {
       "id": "conduite-animaux",
@@ -594,7 +594,7 @@
         }
       ],
       "a_verifier": "Ligne présente en 1re classe (1 000) et en 2e classe (VL/VPL 5 000).",
-      "illustration": "infraction-conduite-animaux.svg"
+      "illustration": "infraction-conduite-animaux.webp"
     },
     {
       "id": "vehicule-pneus-vl",
@@ -618,7 +618,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-pneus-vl.svg"
+      "illustration": "infraction-vehicule-pneus-vl.webp"
     },
     {
       "id": "vehicule-fumees",
@@ -642,7 +642,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-fumees.svg"
+      "illustration": "infraction-vehicule-fumees.webp"
     },
     {
       "id": "vehicule-bruit",
@@ -666,7 +666,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-bruit.svg"
+      "illustration": "infraction-vehicule-bruit.webp"
     },
     {
       "id": "vehicule-direction",
@@ -690,7 +690,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-direction.svg"
+      "illustration": "infraction-vehicule-direction.webp"
     },
     {
       "id": "vehicule-essuie-glace",
@@ -714,7 +714,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-essuie-glace.svg"
+      "illustration": "infraction-vehicule-essuie-glace.webp"
     },
     {
       "id": "vehicule-retroviseurs",
@@ -738,7 +738,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-retroviseurs.svg"
+      "illustration": "infraction-vehicule-retroviseurs.webp"
     },
     {
       "id": "vehicule-feux-vl",
@@ -762,7 +762,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-feux-vl.svg"
+      "illustration": "infraction-vehicule-feux-vl.webp"
     },
     {
       "id": "vehicule-feux-couleurs",
@@ -786,7 +786,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-feux-couleurs.svg"
+      "illustration": "infraction-vehicule-feux-couleurs.webp"
     },
     {
       "id": "vehicule-plaque-constructeur",
@@ -810,7 +810,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-plaque-constructeur.svg"
+      "illustration": "infraction-vehicule-plaque-constructeur.webp"
     },
     {
       "id": "vehicule-indications-poids",
@@ -834,7 +834,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-indications-poids.svg"
+      "illustration": "infraction-vehicule-indications-poids.webp"
     },
     {
       "id": "vehicule-anti-projections",
@@ -858,7 +858,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-anti-projections.svg"
+      "illustration": "infraction-vehicule-anti-projections.webp"
     },
     {
       "id": "vehicule-vehicule-transforme",
@@ -882,7 +882,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vehicule-vehicule-transforme.svg"
+      "illustration": "infraction-vehicule-vehicule-transforme.webp"
     },
     {
       "id": "sens-interdit",
@@ -917,7 +917,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-sens-interdit.svg"
+      "illustration": "infraction-sens-interdit.webp"
     },
     {
       "id": "depassement-droite",
@@ -941,7 +941,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-depassement-droite.svg"
+      "illustration": "infraction-depassement-droite.webp"
     },
     {
       "id": "serrer-droite",
@@ -966,7 +966,7 @@
         }
       ],
       "a_verifier": "Ligne présente deux fois dans l'annexe, même montant.",
-      "illustration": "infraction-serrer-droite.svg"
+      "illustration": "infraction-serrer-droite.webp"
     },
     {
       "id": "depassement-visibilite",
@@ -990,7 +990,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-depassement-visibilite.svg"
+      "illustration": "infraction-depassement-visibilite.webp"
     },
     {
       "id": "depassement-voie-ferree",
@@ -1014,7 +1014,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-depassement-voie-ferree.svg"
+      "illustration": "infraction-depassement-voie-ferree.webp"
     },
     {
       "id": "depassement-intersection",
@@ -1038,7 +1038,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-depassement-intersection.svg"
+      "illustration": "infraction-depassement-intersection.webp"
     },
     {
       "id": "casque",
@@ -1056,7 +1056,7 @@
           "montant": 5000
         }
       ],
-      "illustration": "infraction-casque.svg"
+      "illustration": "infraction-casque.webp"
     },
     {
       "id": "ceinture",
@@ -1074,7 +1074,7 @@
         }
       ],
       "a_verifier": "Catégories non précisées ; appliqué aux véhicules équipés de ceintures.",
-      "illustration": "infraction-ceinture.svg"
+      "illustration": "infraction-ceinture.webp"
     },
     {
       "id": "siege-enfant",
@@ -1092,7 +1092,7 @@
         }
       ],
       "a_verifier": "Catégories non précisées.",
-      "illustration": "infraction-siege-enfant.svg"
+      "illustration": "infraction-siege-enfant.webp"
     },
     {
       "id": "enfant-avant",
@@ -1110,7 +1110,7 @@
         }
       ],
       "a_verifier": "Catégories non précisées. Sauf impossibilité de faire autrement.",
-      "illustration": "infraction-enfant-avant.svg"
+      "illustration": "infraction-enfant-avant.webp"
     },
     {
       "id": "rabattement-premature",
@@ -1134,7 +1134,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-rabattement-premature.svg"
+      "illustration": "infraction-rabattement-premature.webp"
     },
     {
       "id": "acceleration-depasse",
@@ -1158,7 +1158,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-acceleration-depasse.svg"
+      "illustration": "infraction-acceleration-depasse.webp"
     },
     {
       "id": "croisement-montagne",
@@ -1182,7 +1182,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-croisement-montagne.svg"
+      "illustration": "infraction-croisement-montagne.webp"
     },
     {
       "id": "vitesse-non-reduite",
@@ -1217,7 +1217,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-vitesse-non-reduite.svg"
+      "illustration": "infraction-vitesse-non-reduite.webp"
     },
     {
       "id": "priorite",
@@ -1252,7 +1252,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-priorite.svg"
+      "illustration": "infraction-priorite.webp"
     },
     {
       "id": "changement-direction",
@@ -1287,7 +1287,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-changement-direction.svg"
+      "illustration": "infraction-changement-direction.webp"
     },
     {
       "id": "arret-visibilite",
@@ -1311,7 +1311,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-arret-visibilite.svg"
+      "illustration": "infraction-arret-visibilite.webp"
     },
     {
       "id": "feux-route",
@@ -1346,7 +1346,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-feux-route.svg"
+      "illustration": "infraction-feux-route.webp"
     },
     {
       "id": "restriction-itineraire",
@@ -1381,7 +1381,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-restriction-itineraire.svg"
+      "illustration": "infraction-restriction-itineraire.webp"
     },
     {
       "id": "terre-plein",
@@ -1416,7 +1416,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-terre-plein.svg"
+      "illustration": "infraction-terre-plein.webp"
     },
     {
       "id": "restriction-course",
@@ -1451,7 +1451,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-restriction-course.svg"
+      "illustration": "infraction-restriction-course.webp"
     },
     {
       "id": "maintien-sur-place",
@@ -1475,7 +1475,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-maintien-sur-place.svg"
+      "illustration": "infraction-maintien-sur-place.webp"
     },
     {
       "id": "injonctions-agents",
@@ -1508,7 +1508,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-injonctions-agents.svg"
+      "illustration": "infraction-injonctions-agents.webp"
     },
     {
       "id": "objet-sur-voie",
@@ -1541,7 +1541,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-objet-sur-voie.svg"
+      "illustration": "infraction-objet-sur-voie.webp"
     },
     {
       "id": "refus-obtemperer",
@@ -1576,7 +1576,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-refus-obtemperer.svg"
+      "illustration": "infraction-refus-obtemperer.webp"
     },
     {
       "id": "refus-verifications",
@@ -1611,7 +1611,7 @@
           "montant": 6500
         }
       ],
-      "illustration": "infraction-refus-verifications.svg"
+      "illustration": "infraction-refus-verifications.webp"
     },
     {
       "id": "pieces-perimees",
@@ -1645,7 +1645,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-pieces-perimees.svg"
+      "illustration": "infraction-pieces-perimees.webp"
     },
     {
       "id": "permis-non-proroge",
@@ -1678,7 +1678,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-permis-non-proroge.svg"
+      "illustration": "infraction-permis-non-proroge.webp"
     },
     {
       "id": "course-sans-autorisation",
@@ -1713,7 +1713,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-course-sans-autorisation.svg"
+      "illustration": "infraction-course-sans-autorisation.webp"
     },
     {
       "id": "pieces-10-jours",
@@ -1748,7 +1748,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-pieces-10-jours.svg"
+      "illustration": "infraction-pieces-10-jours.webp"
     },
     {
       "id": "telephone",
@@ -1783,7 +1783,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-telephone.svg"
+      "illustration": "infraction-telephone.webp"
     },
     {
       "id": "feu-rouge",
@@ -1818,7 +1818,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-feu-rouge.svg"
+      "illustration": "infraction-feu-rouge.webp"
     },
     {
       "id": "indicateur-vitesse",
@@ -1851,7 +1851,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-indicateur-vitesse.svg"
+      "illustration": "infraction-indicateur-vitesse.webp"
     },
     {
       "id": "exces-vitesse",
@@ -1886,7 +1886,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-exces-vitesse.svg"
+      "illustration": "infraction-exces-vitesse.webp"
     },
     {
       "id": "barrieres-pluie",
@@ -1910,7 +1910,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-barrieres-pluie.svg"
+      "illustration": "infraction-barrieres-pluie.webp"
     },
     {
       "id": "vente-sans-carte-grise",
@@ -1934,7 +1934,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-vente-sans-carte-grise.svg"
+      "illustration": "infraction-vente-sans-carte-grise.webp"
     },
     {
       "id": "carte-grise-revendu",
@@ -1958,7 +1958,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-carte-grise-revendu.svg"
+      "illustration": "infraction-carte-grise-revendu.webp"
     },
     {
       "id": "bac",
@@ -1982,7 +1982,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-bac.svg"
+      "illustration": "infraction-bac.webp"
     },
     {
       "id": "freins-vl",
@@ -2006,7 +2006,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-freins-vl.svg"
+      "illustration": "infraction-freins-vl.webp"
     },
     {
       "id": "surcharge-transport-public",
@@ -2030,7 +2030,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-surcharge-transport-public.svg"
+      "illustration": "infraction-surcharge-transport-public.webp"
     },
     {
       "id": "vitres-teintees",
@@ -2054,7 +2054,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-vitres-teintees.svg"
+      "illustration": "infraction-vitres-teintees.webp"
     },
     {
       "id": "temps-conduite",
@@ -2070,7 +2070,7 @@
           "montant": 18000
         }
       ],
-      "illustration": "infraction-temps-conduite.svg"
+      "illustration": "infraction-temps-conduite.webp"
     }
   ]
 }

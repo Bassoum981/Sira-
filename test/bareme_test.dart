@@ -26,7 +26,7 @@ void main() {
         ...bareme.vehicules.map((v) => v.illustration),
       ];
       for (final f in fichiers) {
-        expect(File('assets/illustrations/$f').existsSync(), isTrue, reason: f);
+        expect(File('assets/rendus/$f').existsSync(), isTrue, reason: f);
       }
     });
 
@@ -72,6 +72,16 @@ void main() {
       expect(tel.sanctionPour(bareme.vehicule('voiture')!)!.montant, 15000);
       expect(tel.sanctionPour(bareme.vehicule('camion')!)!.montant, 18000);
       expect(tel.montantVariable, isTrue);
+    });
+
+    test('feu rouge : 5 000 moto et katakatani, 15 000 voiture, 18 000 camion', () {
+      final feu = bareme.infraction('feu-rouge')!;
+      int montant(String id) =>
+          feu.sanctionPour(bareme.vehicule(id)!)!.montant;
+      expect(montant('moto'), 5000);
+      expect(montant('tricycle'), 5000);
+      expect(montant('voiture'), 15000);
+      expect(montant('camion'), 18000);
     });
 
     test('nombre de cas par véhicule (maquette accueil)', () {

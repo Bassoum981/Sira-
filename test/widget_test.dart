@@ -26,7 +26,7 @@ void main() {
     expect(find.text('Amendes routières du Mali'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
-    expect(find.text('Quel est votre véhicule ?'), findsOneWidget);
+    expect(find.text('Choisissez votre véhicule'), findsOneWidget);
     expect(find.text('32 cas'), findsOneWidget);
   });
 
@@ -44,11 +44,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Moto · Sécurité'), findsOneWidget);
     expect(find.text('Contravention de 2e classe · Art. 28'), findsOneWidget);
+    expect(find.text('Paiement en espèces interdit'), findsOneWidget);
+    expect(find.textContaining('reçu'), findsNothing);
 
     await tester.tap(find.text("Montrer à l'agent"));
     await tester.pumpAndSettle();
     expect(find.text('Cinq mille francs CFA'), findsOneWidget);
     expect(find.text('Véhicule : Moto (catégorie M)'), findsOneWidget);
+    expect(find.text('Paiement en espèces interdit'), findsOneWidget);
   });
 
   testWidgets('recherche « téléphone »', (tester) async {

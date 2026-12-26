@@ -31,9 +31,9 @@ class AProposPage extends ConsumerWidget {
             child: const Text(
               'À propos',
               style: TextStyle(
-                fontSize: 26,
+                fontSize: 28,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -0.4,
+                letterSpacing: -0.8,
               ),
             ),
           ),
@@ -41,8 +41,8 @@ class AProposPage extends ConsumerWidget {
           const SiraCard(
             child: Row(
               children: [
-                SiraLogo(size: 24),
-                SizedBox(width: 14),
+                SiraSymbole(width: 84),
+                SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,8 +50,9 @@ class AProposPage extends ConsumerWidget {
                       Text(
                         'Sira',
                         style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.6,
                         ),
                       ),
                       SizedBox(height: 2),
@@ -91,7 +92,15 @@ class AProposPage extends ConsumerWidget {
                 ),
                 const Divider(height: 1, color: SiraColors.bordure),
                 _Source(
-                  icone: Icons.download_outlined,
+                  icone: Icons.money_off,
+                  titre: PaiementBox.titre,
+                  texte:
+                      '${PaiementBox.moyens} Communiqué du ministère de la '
+                      'Sécurité et de la Protection civile, 17 décembre 2026.',
+                ),
+                const Divider(height: 1, color: SiraColors.bordure),
+                _Source(
+                  icone: Icons.wifi_off,
                   titre: 'Données hors ligne',
                   texte:
                       '${bareme.infractions.length} infractions, ${bareme.vehicules.length} types de véhicules. '
@@ -161,7 +170,7 @@ class _Source extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icone, color: SiraColors.action, size: 22),
+        IconeTuile(icone),
         const SizedBox(width: 14),
         Expanded(
           child: Column(
